@@ -4,7 +4,7 @@ Bugün geçerli genel kuralların ve Faz 3'ün kurallarının tarihçesiz özeti
 
 ## 1. Proje
 
-- Uygulama, tetrahedron ağı tabanlı 3B sahne ve görünürlük çekirdeğinin yerel masaüstü uygulamasıdır. Bağımsızdır; belgeleri başka bir projeye atıf vermez. (K9, K62)
+- Uygulama, tetrahedron ağı tabanlı 3B sahne ve görünürlük çekirdeğinin yerel masaüstü uygulamasıdır. Bağımsızdır; belgeleri başka bir projeye atıf vermez. Tek istisna README'nin tarihçesidir: 2008'in Visual Basic uygulaması, videosu ve ayrıca yayınlanacak ata proje. (K9, K62, K141)
 - Tasarım ölçütü: uygulama yerel makinenin olanaklarını (çekirdekler, bellek, GPU, disk) olabildiğince kullanır; ölçüsü iyi çalışan bir PC oyunudur. Görselleştirmede ve hesaplamada kaynağa giden yolda olabildiğince az ara katman bulunur. (K8)
 - Ölçüt seçenekler arasında karar verirken kullanılır; öbür kuralları kendiliğinden değiştirmez, çatışırsa kullanıcıya sorulur. (K8)
 - İlk platform Windows x64'tür; süre ve bellek kabulleri ölçüm makinesinde (`docs/mimari/olcum-tabani.md` "1."), release derlemede ölçülür. (K3)

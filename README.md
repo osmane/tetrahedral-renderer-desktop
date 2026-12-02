@@ -12,6 +12,12 @@ anything is drawn.
 This is research software under active development. It is developed and tested on Windows 11. The design documents
 in [`docs/`](docs/) are in Turkish; this README is the English overview.
 
+**Background.** The author's first ideas on this subject go back to the 2000s. The first application was built in
+2008, in Visual Basic; a video shows how it worked:
+[the 2008 application on YouTube](https://www.youtube.com/watch?v=uglSdkHTXnY). That application is part of an
+ancestor project, which began with a 2D application and a 2D physics engine. The ancestor project's code, with the
+2008 application and the 2D works, will be published separately.
+
 ## Contents
 
 1. [An alternative way to decide visibility](#1-an-alternative-way-to-decide-visibility)

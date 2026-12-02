@@ -43,7 +43,7 @@ Başka bir belgeyi baştan sona okuma. Komutlar ve test seçimi `docs/test-ve-do
 
 ## Değişmez kurallar
 
-- **Proje bağımsızdır.** Alt modül ve kardeş klasöre bağımlılık yoktur; belgeler başka bir projeye atıf vermez. Çekirdek bu deponun kodudur; değişikliği burada, görev akışıyla yapılır (K9, K62).
+- **Proje bağımsızdır.** Alt modül ve kardeş klasöre bağımlılık yoktur; belgeler başka bir projeye atıf vermez (tek istisna README'nin tarihçesidir, K141). Çekirdek bu deponun kodudur; değişikliği burada, görev akışıyla yapılır (K9, K62).
 - **Çekirdeğin kuralları bağlar.** Çekirdeğe dokunan her işte `docs/kurallar-tet-agi.md` "2."deki çekirdek kuralları geçerlidir: kesin yüklemler, işlem kabı, artımlı sahne, korunan işaretler, G/Ç'siz ve saatsiz çekirdek (K62).
 - **Aynı girdi, aynı ağ.** Aynı girdi ve tohum bit düzeyinde aynı ağı verir; iş parçacığı sayısı sonucu değiştirmez (K4). Kâhin bu deponun sabit dosyalarıdır (`tools/test/fixtures/`). Tutmayan satırda sabit yenilenmez, durulur; yalnız ağ düzenini bilerek değiştiren iş onu gerekçesiyle yeniler ve kullanıcıya bildirir (K10).
 - **Geometri çekirdektedir.** Aynı geometrik hesap iki yerde yazılmaz; görüntüleyici ve GPU yalnız görüntüleme dönüşümü yapar (K6). Kural tet ağı ve tet kamerası içindir; nöral görünürlüğün modeli GPU'da koşar (K72).

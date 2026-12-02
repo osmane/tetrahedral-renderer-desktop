@@ -2,7 +2,7 @@
 
 Genel durum, Faz 3'ün (nöral görünürlük) sırası, yol haritası, bekleyenler, açık bulgular ve açık sorular. Her oturumun başında okunur ve kısa tutulur. Tet ağı izininkiler (Faz 0–2) `docs/tet-agi.md`'dedir (K61). Görevin ayrıntısı kendi dosyasında (`docs/gorevler/<kimlik>.md`), kurallar `docs/kurallar.md`'dedir. Biten iş buradan silinir, kaydı `arsiv/`'e gider.
 
-Sıradaki numaralar: bulgu **B-24**, soru **S91**, karar **K141**.
+Sıradaki numaralar: bulgu **B-24**, soru **S91**, karar **K142**.
 
 ## Durum
 
@@ -18,7 +18,7 @@ Son güncelleme: 2026-12-01.
 - **Çekirdek (K9, K62).** Proje bağımsızdır; çekirdek bu deponun kodudur ve burada geliştirilir. Kuralları `docs/kurallar-tet-agi.md` "2."dedir.
 - **Aynı ağ (K4, K10).** Kâhin bu deponun sabit dosyalarıdır (`tools/test/fixtures/`). Görüşün kâhini `kamera.txt`'dir (T0.5a; `docs/test-ve-dogrulama.md` "3.").
 - **Hedef (K7).** Nihai hedef 25 milyon üçgen ve ötesidir; takvimi yoktur. İlk evrelerde (Faz 0, Faz 1) ve Faz 3'te (K60) sahneler 10–20 bin üçgendir; Faz 3'ün hız payı daha büyük şehirlerde de ölçülür (K68). Çekirdek karesi saniyede en az 20, çizim karesi en az 60'tır.
-- **Kararlar:** K1–K140; her birinin özeti ve durumu `docs/kararlar/README.md`'dedir. K58–K60, K63 ve K67–K100 Faz 3'ündür, K61 belgelerin iki izidir, K62 ve K64 belgelerin bağımsızlığıdır, K65 kayıtlardaki istisnadır. K2–K4 Claude'un varsayılanıdır. Karar dosyası yazıldığı günü anlatır; K112, K113, K114 ve K116'nın kalkan hükümleri vardır (K114, K115, K117, K121, K122, K132), geçerli hâl `docs/kurallar.md` "6."dadır.
+- **Kararlar:** K1–K141; her birinin özeti ve durumu `docs/kararlar/README.md`'dedir. K58–K60, K63 ve K67–K100 Faz 3'ündür, K61 belgelerin iki izidir, K62 ve K64 belgelerin bağımsızlığıdır, K65 kayıtlardaki istisnadır. K2–K4 Claude'un varsayılanıdır. Karar dosyası yazıldığı günü anlatır; K112, K113, K114 ve K116'nın kalkan hükümleri vardır (K114, K115, K117, K121, K122, K132), geçerli hâl `docs/kurallar.md` "6."dadır.
 - **Araçlar** (2026-11-13): rustc ve cargo 1.99.1; wgpu 30.0.2, winit 0.30.13, egui 0.37.0; Node 22.23 (belge testi için). Makine K3'tedir.
 
 ## Sıra

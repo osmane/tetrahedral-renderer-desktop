@@ -152,3 +152,4 @@ Bu dizindeki K numaraları bu projenindir. Eski kayıtlarda "kaynak K45" biçimi
 | [K138](K138.md) | Kişinin penceresi köşe gözü 7'den merkeze bakarak açılır | Kullanıcı | Uygulandı |
 | [K139](K139.md) | Depo GitHub'da yayınlanır: kökte İngilizce README, ticari olmayan kullanım lisansı, modeller depoda yok | Kullanıcı | Geçerli |
 | [K140](K140.md) | GitHub'daki geçmiş bugünkü hâlin tek commit'iyle başlar; eski geçmiş yereldir, e-posta GitHub'ın noreply adresidir | Kullanıcı | Geçerli |
+| [K141](K141.md) | README projenin tarihçesini anar: 2000'lerin fikirleri, 2008'in Visual Basic uygulaması ve ata proje | Kullanıcı | Geçerli |
