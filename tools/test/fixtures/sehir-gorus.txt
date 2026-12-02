@@ -1,0 +1,44 @@
+# layout boxes seed eye look(3) up(3) angle aspect words hash (then six columns, below): the views from above of docs/bulgular/B-2.md "1.",
+# written in T1.4a at 99accad, before the arrangement of a view was sped up. The city is `boxes` boxes in `layout` with
+# `seed` (tetra::scenes::City::boxes and city_scene), its vertical axis turned to y as the window loads it ((x, y, z) ->
+# (x, z, -y)), loaded in one call: world_new(seed) and world_add_objects of all its objects (the viewer's requests
+# NewWorld and AddObjects, rust/tetra-viewer/src/session.rs city_requests with Up::Y). The eye is a cube corner and the
+# look and up are where the Camera view panel aims it at the cube's centre (the two angles of the look from the eye's
+# display position, in tenths of a degree; rust/tetra-viewer/src/camera.rs), for a vertical angle of 60 degrees and an
+# aspect of 1.78. world_camera_view(eye, [look, up, angle, aspect]) returns a camera packet of `words` u32 words that
+# hash to `hash` (FNV-1a 32 bits over the words as little-endian u32, hex), as in kamera.txt. Checked by
+# rust/tetra-viewer/tests/camera.rs on 1, 2, 6 and 12 view threads.
+# T1.5a (2026-11-14, this repository's code at 56e3c91) appends six columns to every row, written before the
+# arrangement of a view was cut by local lines: parts-words parts-hash components conflicts witnesses unresolved. The
+# visible parts of the view as u32 words (by facet: the facet, its owners with the side each is seen from, its rings,
+# each corner's key and display position as f32; rust/tetra-viewer/tests/camera.rs `parts_words`) and their FNV-1a
+# hash, then the view's components, conflicts, witness rays and unresolved components. They do not depend on the
+# cells: the oracle of T1.5, which renews the packet's columns (K17).
+# T1.5 (2026-11-14) renews the words and hash of every row: a trace's lines cut only the triangles it touches and the
+# points of the facets' inner edges are then inserted into the cells beside them (docs/mimari/gorus-duzenlemesi.md),
+# so the view has other and fewer cells (sunk 200: 106,207 -> 15,145) and the packet changes (K17). The six columns
+# of T1.5a are unchanged: what the view sees is the same on 1, 2, 6 and 12 view threads.
+# T1.9b (2026-11-15) renews the words and hash of every row and the components of three (grounded-tiles 873 -> 866,
+# sunk-tiles 894 -> 886, sunk 100 246 -> 245): the flood carries cones (docs/mimari/konili-taskin.md "7."; K22,
+# K23), so hidden facets are fewer candidates, the packet's candidates, silhouettes and cells change and the
+# candidates come in the order of the cones' sweep. The visible parts' words and hash, the conflicts, witness rays
+# and unresolved components are unchanged on every row, on 1, 2, 6 and 12 view threads.
+# T1.11b (2026-11-15) renews the words and hash and the components of every row (apart 200 433 -> 423, grounded 200
+# 493 -> 483, sunk 200 503 -> 495, grounded-tiles 866 -> 793, sunk-tiles 886 -> 826, sunk 100 245 -> 241, sunk 50
+# 119 -> 118): the flood sorts its candidates by the cover (docs/mimari/ortme.md "3."; K28, K29), so the candidates
+# that nearer candidates hide are dropped with their cells, components of their own, and the packet's candidates,
+# silhouettes and cells change. The visible parts' words and hash, the conflicts, witness rays and unresolved
+# components are unchanged on every row, on 1, 2, 6 and 12 view threads.
+# T1.23 (2026-11-16) renews the words and hash of every row: a triangle that more than 8 traces and runs touch is
+# split into regions by planes through the eye before they cut it, each region cut only by those that touch it
+# (docs/mimari/gorus-duzenlemesi.md "8."; K42), so the view has other cells, fewer where a large triangle is crowded
+# (sunk 200: 14,936 -> 13,902; grounded 200: 12,086 -> 11,179), and the packet changes (K17, K42). A ring corner where
+# lines meet is placed by the two lines that name its edges. The six columns of T1.5a are unchanged on every row, on
+# 1, 2, 6 and 12 view threads.
+apart 200 1 6 0.5770964243269282 -0.5778576243835053 -0.5770964243269282 0.4086070447619255 0.8161375900801603 -0.4086070447619255 1.0471975511965976 1.78 101087 290752e6 27690 b9fa2948 423 0 0 0
+grounded 200 1 6 0.5770964243269282 -0.5778576243835053 -0.5770964243269282 0.4086070447619255 0.8161375900801603 -0.4086070447619255 1.0471975511965976 1.78 118654 cc0ab48d 32876 5b504363 483 0 0 0
+sunk 200 1 6 0.5770964243269282 -0.5778576243835053 -0.5770964243269282 0.4086070447619255 0.8161375900801603 -0.4086070447619255 1.0471975511965976 1.78 140554 5304e130 33473 6da1f43c 495 0 0 0
+grounded-tiles 200 1 6 0.5770964243269282 -0.5778576243835053 -0.5770964243269282 0.4086070447619255 0.8161375900801603 -0.4086070447619255 1.0471975511965976 1.78 150424 cd95f94c 39465 319f8545 793 0 0 0
+sunk-tiles 200 1 6 0.5770964243269282 -0.5778576243835053 -0.5770964243269282 0.4086070447619255 0.8161375900801603 -0.4086070447619255 1.0471975511965976 1.78 179671 410a5702 40107 2bf8009c 826 0 0 0
+sunk 100 1 6 0.5770964243269282 -0.5778576243835053 -0.5770964243269282 0.4086070447619255 0.8161375900801603 -0.4086070447619255 1.0471975511965976 1.78 68120 6881d330 15979 9c65fac5 241 0 0 0
+sunk 50 1 6 0.5770964243269282 -0.5778576243835053 -0.5770964243269282 0.4086070447619255 0.8161375900801603 -0.4086070447619255 1.0471975511965976 1.78 36153 02863089 8277 03b6289a 118 0 0 0

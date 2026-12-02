@@ -1,0 +1,39 @@
+# kind seed points eye look(3) up(3) angle aspect words hash: world_new(seed), world_add_object of every object of
+# tetra_object_scene(kind, 0, 1) (or, for a kind "m<k>", of tetra_motion_scene(k, 1) at rest), world_scene(0, [points,
+# 0]) and world_build(-1); world_camera_view(eye, [look, up, angle, aspect]) returns a camera packet of `words` u32
+# words that hash to `hash` (FNV-1a 32 bits over the words as little-endian u32, hex). Checked natively by
+# rust/tetra-wasm/src/world.rs and in Wasm by tools/test/kamera.test.js.
+# Every row was renewed in T5.10d2 for format version 3 (the owners of each part: one more word per part, an owner
+# list, two header words). The last row (T5.10d2) is the sliding box at rest: the eye at the small box's top corner
+# looks down into it and sees the face it shares with the base from inside (docs/mimari/kesin-temas.md "8.").
+# The two rows of kind 14 (T5.2c2) are the ball through the wall: the eye at an intersection point looks back into the
+# wall, the eye in the common inside looks into the wall at the ball's inner side (docs/mimari/ic-ice-gecme.md "8.").
+# Renewed in T6.25a: the ties of the empty-sphere test go to the lexicographic perturbation (K74).
+# T1.5a (2026-11-14, this repository's code at 56e3c91) appends six columns to every row, written before the
+# arrangement of a view was cut by local lines: parts-words parts-hash components conflicts witnesses unresolved. The
+# visible parts of the view as u32 words (by facet: the facet, its owners with the side each is seen from, its rings,
+# each corner's key and display position as f32; rust/tetra-viewer/tests/camera.rs `parts_words`) and their FNV-1a
+# hash, then the view's components, conflicts, witness rays and unresolved components. They do not depend on the
+# cells: the oracle of T1.5, which renews the packet's columns (K17).
+# T1.5 (2026-11-14) renews the words and hash of the row m7: a trace's lines cut only the triangles it touches and the
+# points of the facets' inner edges are then inserted into the cells beside them (docs/mimari/gorus-duzenlemesi.md),
+# so its cells and its packet change (K17). The packets of the other seven rows did not change. The six columns of
+# T1.5a are unchanged on every row.
+# T1.9b (2026-11-15) renews the words and hash of every row and the components of the row 8 3 300 100 (2 -> 1):
+# the flood carries cones (docs/mimari/konili-taskin.md "7."; K22, K23), so hidden facets are fewer candidates, the
+# packet's candidates, silhouettes and cells change and the candidates come in the order of the cones' sweep. The
+# visible parts' words and hash, the conflicts, witness rays and unresolved components are unchanged on every row,
+# on 1, 2, 6 and 12 view threads.
+# T1.11b (2026-11-15) renews the words and hash of the row 8 3 300 0: the flood sorts its candidates by the cover
+# (docs/mimari/ortme.md "3."; K28, K29), so the candidates that nearer candidates hide are dropped and the packet's
+# candidates, silhouettes and cells change. The other rows' packets did not change. The visible parts' words and hash,
+# the components, conflicts, witness rays and unresolved components are unchanged on every row, on 1, 2, 6 and 12 view
+# threads.
+8 3 300 0 1 1 1 0 1 0 1.0471975511965976 1.7777777777777777 9486 f4930ff4 6666 ab14a181 3 0 0 0
+8 3 300 100 1 0.3 0.3 0 1 0 1.0471975511965976 1.7777777777777777 4130 355e8272 3516 f1a38886 1 0 0 0
+5 4 300 0 1 1 1 0 0 1 0.7853981633974483 1.3333333333333333 182 cfb7322f 72 7b58ef25 1 0 0 0
+0 5 300 172 1 0.3 -0.2 0 0 1 1.2 1.5 2276 4e4d9708 1986 da256308 1 0 1 0
+0 5 300 8 1 -1.618 0 0 0 1 1.2 1.5 1312 e49498d2 1156 7040ed6c 1 0 0 0
+m7 12 200 21 3 1 -4 0 0 1 1.2 1.5 392 6644b500 174 b50b5483 3 0 0 0
+14 3 300 12 -1 -0.1 0.5 0 0 1 1.2 1.5 3075 bcca7901 2541 61030fbf 3 0 0 0
+14 3 300 450 -1 0.3 0 0 0 1 1.2 1.5 1254 e38b5b99 1132 e306eb13 1 0 1 0

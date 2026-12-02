@@ -1,0 +1,26 @@
+[package]
+name = "tetra-viewer"
+description = "Native desktop viewer of the tetra core (docs/mimari/kabuk.md): the core is linked as a Rust dependency."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+# The outside dependencies of the viewer (K6, K8; docs/mimari/kabuk.md "3."): each with the features it needs only. A
+# new one is named to the user, with its version and the layer it brings, before it is added.
+[dependencies]
+tetra = { path = "../tetra" }
+# Graphics: Direct3D 12 or Vulkan under wgpu-core and wgpu-hal; shaders are WGSL.
+wgpu = { version = "30.0.2", default-features = false, features = ["std", "wgsl", "dx12", "vulkan"] }
+# The window and its input.
+winit = { version = "0.30.13", default-features = false, features = ["rwh_06"] }
+# The panels: an immediate mode interface drawn as one wgpu pass of our own loop (no eframe).
+egui = { version = "0.37.0", default-features = false, features = ["default_fonts"] }
+egui-wgpu = { version = "0.37.0", default-features = false }
+egui-winit = { version = "0.37.0", default-features = false }
+# Slices of numbers as bytes for the GPU buffers.
+bytemuck = { version = "1.25", features = ["derive"] }
+
+# The only `unsafe` of the viewer is its worker pool's (K14; src/lib.rs, src/pool.rs): everywhere else, in every
+# target, the compiler refuses it.
+[lints.rust]
+unsafe_code = "deny"

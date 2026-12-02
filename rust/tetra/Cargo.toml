@@ -1,0 +1,13 @@
+[package]
+name = "tetra"
+description = "Tetrahedral mesh core: predicates, mesh, operations, walks, surface placement (docs/mimari/katmanlar.md)."
+version.workspace = true
+edition.workspace = true
+publish.workspace = true
+
+[dependencies]
+
+[features]
+# Counts the direction predicate's calls and its exact evaluations (`predicates::plane_det_counts`): for the
+# measurement of a camera view (docs/mimari/gorus-hizi.md); off in every build that ships.
+counters = []

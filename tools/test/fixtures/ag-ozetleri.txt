@@ -1,0 +1,9 @@
+# kind size extra seed digest: the mesh digest (Mesh::digest, hex) after world_scene(kind, [size, extra]) and
+# world_build(-1) with world seed `seed`. Checked natively by rust/tetra/tests/digests.rs and in Wasm by
+# tools/test/packet.test.js.
+# Renewed in T6.25a: the ties of the empty-sphere test go to the lexicographic perturbation (K74).
+0 1000 0 5 110f3a1a8a9e0f8a
+1 6 0 5 902516368af3aa64
+2 300 0 5 a549345a5a5a8c0d
+4 300 10 5 76c243ec874e1763
+5 100 0 5 eb879e6d9a7b68c1

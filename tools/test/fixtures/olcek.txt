@@ -1,0 +1,27 @@
+# layout objects spheres subdivisions seed built stepped readded: the mesh digests (Mesh::digest, hex) after the
+# objects of tetra_city_scene(layout, objects, spheres, subdivisions, seed) are added one by one to world_new(seed) with
+# the city's box as its frame (the local mode, no scene points), after the ten steps of the middle object
+# (rust/tetra/tests/scale.rs `step`) and after that object is removed and added again (`readd`; T6.2d). Layout 0
+# apart, 1 grounded, 2 sunk, 3 and 4 grounded and sunk with the floor cut into a tile per parcel
+# (rust/tetra/src/scenes/city.rs). Checked natively by rust/tetra/tests/scale.rs (the rows of
+# at most 16 objects in every run, all rows in the measurement) and in Wasm by tools/test/olcek.test.js (the small
+# rows) and tools/olcek.js (all rows).
+# Renewed in T6.25a: the ties of the empty-sphere test go to the lexicographic perturbation (K74).
+0 9 0 2 1 70cfbfd480c3f7d0 6001fa2a6174daac 09d029bbf325dbd6
+1 4 0 2 1 0cca849c98af59ae 759f81b48c07877f 376af8ec3bad7a06
+2 4 0 2 1 f14a3f8fcdeb7b57 043e1f2df0c84b3e dec12e8b8946d7f1
+3 4 0 2 1 36e306d6e6cde9f4 b2d603d94fa0aed9 9f8154ae294cd288
+4 4 0 2 1 63b19f8640fff91a 9c1dde3265f92b75 7e883ef3c03586bb
+0 50 0 2 1 3c0a16192c36849b c7a90c4ac8986f6b b0e9d822c7666af4
+0 100 0 2 1 e3f6908d01700f5f 6f21db22e67f64f9 c0b9bab28fccc627
+0 200 0 2 1 6664a236d320eb11 2556ec5f23ad130c 0eecf95844073034
+0 400 0 2 1 e1420ac5570a3359 c7d2a948a3f2dbe4 a23eb5d8f69d84b1
+0 40 1000 2 1 a7026bec58f889d9 a913f51684a62fbe 62b69c6e41fe7e1b
+1 50 0 2 1 667793a78b5737cb 9b78af2db1f2980d f61b144a1eaf2a7e
+1 200 0 2 1 81e74716fa60302d 91f0cf94e635dfe9 26c07a04689acfb9
+2 50 0 2 1 3f7643524d4dbe0e 6217b93ec57dea80 3f60b26bc5784010
+2 200 0 2 1 3bb9ac7280634fc1 bc827074625ae676 7c6404db0688acf3
+3 50 0 2 1 9d81959c026f18db c439c9e5024bb05a 3c412785437da949
+3 200 0 2 1 6b159d3d10c05334 de8f2706777b356c 1dd1b56d7e13f312
+4 50 0 2 1 b8400280da979581 0f10996ed208b846 72b721905b4cfc73
+4 200 0 2 1 52fbe59c6e5fc205 11e36202ff7e8ce6 eb2d40a2adf5e715

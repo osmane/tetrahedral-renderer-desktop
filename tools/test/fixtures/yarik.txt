@@ -1,0 +1,90 @@
+# kind step digest objects: the mesh digest (Mesh::digest, hex) after step `step` of motion scene `kind`
+# (tetra::scenes::motion_scene with 100 steps: 3 wall-crossing, 4 balls-through, 5 cylinder-two-boxes, 6 box-in-box)
+# and the objects placed with a gap then (`-` for none), in a world in the local mode with the scene's seed, objects
+# and random scene points and the gap mode on at level 2 (docs/mimari/yarik.md "14."; T6.19); a kind written `<kind>e`
+# has the mode on with the envelope of width 1/32 in world units instead, triangulated per facet (K68, T6.22b; K72,
+# T6.23c). Only the steps listed are
+# applied, in turn: every tenth. Checked natively by rust/tetra/tests/gap.rs
+# (`the_gap_mode_through_crossing_motions`; --nocapture prints the rows) and in Wasm by tools/test/yarik.test.js.
+# The rows were renewed in T6.25a: the ties of the empty-sphere test go to the lexicographic perturbation (K74).
+# The rows were renewed in T1.22a of this repository (K40, K10): each shell's removal and placement is a unit of the mesh's writing with its own pool of slots and segment ids, walks seeded anew and a first walk start taken before the first unit (docs/mimari/ag-yazimi.md "3.2"), so the meshes are laid out otherwise; the objects with a gap are those of every row before.
+3 10 5673541dc327bfcc -
+3 20 4936c480219df569 1
+3 30 c5bc01db9274a83a -
+3 40 31c4c40a155b35b1 -
+3 50 005d76b0752e9145 -
+3 60 345f74dbf3eb312e -
+3 70 f261ac6b2b26bf83 -
+3 80 1847cdfa0a5191c9 1
+3 90 1559446771be1d91 -
+3 100 54be4a6c7610d32a -
+4 10 f79909d2653600ce -
+4 20 5ae484a31ac00ef4 -
+4 30 e56c7dd98a1b4ba3 1
+4 40 f8defa1c6b2a60ff 1
+4 50 cbae3a741bbb3e99 1
+4 60 869c86f8b9d662ab 1
+4 70 498c0ac0e18eba2c 1
+4 80 24b93096774db4b4 -
+4 90 9ee2ac34b56fdaf9 -
+4 100 3b4b198988d71cfe -
+5 10 dd244c35fae57c58 2
+5 20 a24e504eac026fd6 2
+5 30 320aa99545e916a2 2
+5 40 a637b46a1622075c 2
+5 50 03b6c794c26906c6 -
+5 60 ec00312b4e713373 2
+5 70 e3f9bd9d74c7f049 2
+5 80 e04e67edf97bbf47 2
+5 90 559e5292bc892593 2
+5 100 1d161e6d95180b34 2
+6 10 39ea0e8ff6c133f7 1
+6 20 07ede4834291202c 1
+6 30 01b93862671aaba5 -
+6 40 5e8f518b9e117f4e -
+6 50 071da4b07c778f71 -
+6 60 baa400d7a327fc28 -
+6 70 76e3672cb158fcd5 -
+6 80 baaf9bd8a5e2d724 1
+6 90 f8ccf981b8c8e877 1
+6 100 fa1bfb966c44a67a -
+3e 10 5673541dc327bfcc -
+3e 20 992e4b16b55d3ef8 1
+3e 30 1c8d2cd1d3c94515 -
+3e 40 bd3aa9c971b39b6a -
+3e 50 83f3eb23a3675351 -
+3e 60 88754129ca09186c -
+3e 70 57997333b43666b5 -
+3e 80 5e0014a492ad0607 1
+3e 90 4f245138c7c192b7 -
+3e 100 72941eca18e67ed6 -
+4e 10 f79909d2653600ce -
+4e 20 5ae484a31ac00ef4 -
+4e 30 651c307d27036346 1
+4e 40 380f134a871c7b2e 1
+4e 50 138e1ed06e733cdc 1
+4e 60 c9b4aeda9e76aac2 1
+4e 70 94a957ada6c1ea5e 1
+4e 80 1073ecf23447fb55 -
+4e 90 e134251c4fcb6ccc -
+4e 100 12669172f10d56a9 -
+5e 10 a3c54c25a4dc35ea 2
+5e 20 a7d73659f64c344e 2
+5e 30 b39ebc210f6e4ccd 2
+5e 40 fd0af8edbf82b607 2
+5e 50 a4c250e299411cc8 -
+5e 60 614fdac78c0aee33 2
+5e 70 2356fe62be913396 2
+5e 80 4e05c5238ea0557e 2
+5e 90 6e62e9c3bea4e992 2
+5e 100 860075b660250280 2
+6e 10 86ef897dd5b9096d 1
+6e 20 d46b5b0aaf7750c9 1
+6e 30 e9d13bb1c0112a07 -
+6e 40 b6644fc10478c7de -
+6e 50 046a3e9d98fd307b -
+6e 60 bb23eae5cecb40e6 -
+6e 70 8f3ba9c75caf0ace -
+6e 80 4fce6ef07e6ea9d3 1
+6e 90 6e90ef33035e57e2 1
+6e 100 8f04972e8a79be06 -

@@ -1,0 +1,117 @@
+[
+ {
+  "name": "icosphere",
+  "file": "icosphere.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "random-convex",
+  "file": "random-convex.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "box",
+  "file": "box.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "cylinder-centred-cap",
+  "file": "cylinder-centred-cap.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "cylinder-fan-cap",
+  "file": "cylinder-fan-cap.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "schonhardt",
+  "file": "schonhardt.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "slab",
+  "file": "slab.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "needle",
+  "file": "needle.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "near-pair-0.2",
+  "file": "near-pair-0.2.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "near-pair-0.02",
+  "file": "near-pair-0.02.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "near-pair-0.005",
+  "file": "near-pair-0.005.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "inward-box",
+  "file": "inward-box.glb",
+  "expect": "flipped"
+ },
+ {
+  "name": "open-box",
+  "file": "open-box.glb",
+  "expect": "open"
+ },
+ {
+  "name": "plane",
+  "file": "plane.glb",
+  "expect": "open"
+ },
+ {
+  "name": "holed-plane",
+  "file": "holed-plane.glb",
+  "expect": "open"
+ },
+ {
+  "name": "boxes-on-a-plane",
+  "file": "boxes-on-a-plane.glb",
+  "expect": "open"
+ },
+ {
+  "name": "edge-sharing-boxes",
+  "file": "edge-sharing-boxes.glb",
+  "expect": "manifold-olmayan-kenar"
+ },
+ {
+  "name": "corner-sharing-boxes",
+  "file": "corner-sharing-boxes.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "mixed-box",
+  "file": "mixed-box.glb",
+  "expect": "karisik-yon"
+ },
+ {
+  "name": "box-in-a-hierarchy",
+  "file": "box-in-a-hierarchy.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "draco-box",
+  "file": "draco-box.glb",
+  "expect": "reader"
+ },
+ {
+  "name": "touching-boxes",
+  "file": "touching-boxes.glb",
+  "expect": "accepted"
+ },
+ {
+  "name": "ball-through-wall",
+  "file": "ball-through-wall.glb",
+  "expect": "accepted"
+ }
+]

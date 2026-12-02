@@ -1,0 +1,60 @@
+# glb okuma ve Nesneler paneli
+
+Tür S (T0.7, T1.34; K6, K8, K11, K102). Masaüstünün glb okuyucusu, Sahne panelinin glb yüklemesi ve Nesneler paneli. Kod `glb.rs`, `json.rs`, `objects.rs`, `session.rs`, `worker.rs` ve `panels.rs`'tedir. Düğümün parçalara ayrılmasının tasarımı `girdi-parcalari.md`'dedir.
+
+## 1. Okuyucu (T0.7a)
+
+- **Yeri** (`rust/tetra-viewer/src/glb.rs`). Dosyanın baytlarını alır, dosya açmaz, pencere istemez. Kabul ettiği ve reddettiği yapılar (kap, sahnenin düğümleri, ilkeller, tamponlar) sabit girdilerde sınanır ("Sabit girdiler"; `docs/test-ve-dogrulama.md` "4."). Çıktı nesne başına f64 konumlar, üçgenler, kaynak eşlemesi ve ad, bir de okuyucu uyarılarıdır; nesne çekirdeğe `ObjectInput` olarak gider.
+- **Parçalar** (T1.34a; K102). `Glb::parts` her düğümün nesnesini çekirdeğin ayırmasından geçirir (`tetra::surface::split_into_parts`). Çıktı `glb::Parts`'tır: girdiler düğüm sırasıyla, düğüm içinde parça sırasıyla; düğüm başına bir `glb::Group` (ad, kaynak, renk, parçaların girdi köşeleri, üçgenleri ve çevrilen üçgen sayısı). Tek parçalı düğümün girdisi okunan nesnedir, bit düzeyinde. Ayrılamayan düğüm (sonlu olmayan konum, köşe sayısını aşan indis) tek girdi kalır; çekirdek onu bugünkü gibi reddeder.
+- **Konumlar.** Dünya matrisi f64'te kurulur ve çarpılır. Konum ve indis karmaları (`glb::object_hash`) nesne başına bir komutla yazılır (`docs/test-ve-dogrulama.md` "1.").
+- **Temel renk.** Bir nesnenin üçgen ilkelleri aynı dokusuz ve opak `baseColorFactor` rengini taşıyorsa okuyucu bunu sRGB olarak saklar. Oturum düğümün rengini parçalarının kabul edilen nesnelerine eşler. Yüzeyler katmanı bu rengi, diğer yüzeyler çizim paletini kullanır. Renk görüntüleyicide kalır.
+- **Dış kasa yoktur** (K8). JSON'u `json.rs` okur: sayılar en yakın f64'tür, iki kez verilen anahtarın son değeri geçer, iç içelik 512'yle sınırlıdır. `data:` adresindeki base64 veri bağışlayıcı kuralla çözülür (boşluk atılır, dolgu olmayabilir).
+- **Eksik ve null.** Varsayılanı olan alan eksik ya da null ise varsayılanı alır (`Json::given`). Şu alanlar eksikse yok sayılır, null ise hata verir: düğümün mesh'i, accessor'ın buffer view'ı, ilkelin indisleri, tamponun adresi.
+- **Bozuk dosya.** JSON ve base64 hatalarının iletisi okuyucunundur; konum, sayı ve uzunluk alanları tam sayı olmalıdır. Düğüm ağacı okuyucunun kendi yığınıyla dolaşılır: derin bir ağaç iş parçacığının yığınını taşırmaz.
+- **Örnek listesi** (`glb::samples`). `index.json`'ın sırası; etiket, kabul edilmeyenin beklenen sonucunu ayraçta verir (`inward-box (flipped)`).
+- **Sabit girdiler** (`tools/test/fixtures/glb/`: 23 glb ve `index.json`). Okunanların kâhini dosyaları üreten çekirdek sahneleridir (`scenes::object_scene` tohum 1, `sliding-box` hareket sahnesinin dinlenme hâli): konumlar f32'ye yuvarlanmış hâlleri, `box-in-a-hierarchy`'de düğümlerin dönüşümüyle. Sınamalar `docs/test-ve-dogrulama.md` "4."tedir. Yalnız `corner-sharing-boxes` iki parçaya ayrılır: köşeden değen iki kabul edilmiş kutu (K102, K10).
+- **Yaprak örneği** (`tools/test/fixtures/parcalar/yapraklar.glb`). B-19'un ağacından tek düğümde 100 yaprak dörtgeni; çekirdek sahnesinden üretilmedi, kâhini sayılarıdır: 96 parça, 4'ünün 8 üçgeni çevrilir (`girdi-parcalari.md` "7.").
+
+## 2. Sahne paneli: glb yükleme (T0.7b)
+
+- **Ağsız açılış** (T1.38). Kişinin penceresinde dosya ağsız açılır; aşağıdaki yükleme "Tet ağını kur" ile koşar (`agsiz-sahne.md` "2."–"4."). Betik bugünkü gibi hemen yükler.
+
+- **Yeni sahne** (`Command::OpenGlb`; `worker.rs` `open_glb`). Dosyayı çekirdek iş parçacığı okur: büyük dosya çizimi bekletmez, panik kaydı yolunu yazar (K12). Sıra: nesneler silinir (`Request::ClearObjects`), dosyanın düğümleri parçalarına ayrılır, parçalar baştan kurma kipinde tek çağrıda yüklenir (`Session::add_glb`), dünyanın sahne noktaları ardından gelir, panelin kipi döner. Dünya aynı dünyadır: tohumu, adım sayısı ve yarık kipi kalır. Hücreli şehirden sonra hücreler nesneleriyle gider, kalan boş dünyanın yarığı yoktur: panelin yarığı nesnelerden önce verilir (T1.29; aynı kipte hiçbir şey değişmez). Okunamayan dosya sahneyi boş bırakır.
+- **Satır.** `dosya: d düğüm, n nesne, k kabul, r ret[; yönü çevrilen c][; ağ dışı a]; yerleşme t ms`; nesne parçadır, c yönü çevrilen parça, a yüklemede ağa yerleşemeyen nesne sayısıdır, sıfırsa yazılmaz. Ret varsa ya da dosya okunamadıysa (`dosya: okunamadı: neden`) kırmızıdır. Şehir ve dizi bu satırı, glb şehrin satırını siler.
+- **Kayıt** yeniden başlar: yükleme bildirimi (`dosya yüklendi: …`), reddedilen nesneler (`ad: reddedildi: kural: …`, kırmızı), yönü çevrilen parçalar (`düğüm: c parçanın yönü çevrildi`, sarı), ağ dışı nesneler (`ad: ağ dışı: kural: …`), yüzey uyarıları (`ad: dış yön tersti, çevrildi`, `ad: ek nokta oranı E_UYARI'yı aşıyor`) ve okuyucu uyarıları (`dosya: uyarı`), ikisi sarı. Retlerin ve ağ dışı nesnelerin ilk 5'i tek tek yazılır, fazlası bir satırda kurala göre sayılır (`… ve m ret daha; hepsi kurala göre: karisik-yon 6, bos-yuzey 2`); listede de öyle. Uyarıların sözcükleri `objects.rs`'tedir.
+- **Seçenekler.** Yeni sahne nesne seçicisini ilk nesneye, kaydırıcıları dinlenme pozuna getirir ve diziyi bitirir; Hareket satırı `Adım n; nesneler dinlenme pozunda.` ya da `Nesne yok.` olur. Güncelleme ve yarık kipi, kamera ve katmanlar kalır.
+- **Açılış.** "glb örneği" `tools/test/fixtures/glb/`'nin listesidir; seçilen örnek hemen açılır, yeniden seçilince de. Klasör önce çalışma klasöründen, sonra yürütülebilirin klasöründen yukarı doğru aranır (`glb::SampleFolder`); bulunmazsa seçici kapalıdır ve glb satırı nedenini yazar. "glb dosyası" alanına yol yazılır, "Aç" ya da Enter açar; kopyalanan yolun tırnakları atılır. Pencereye bırakılan dosya açılır ve yolu alana yazılır (winit `DroppedFile`).
+- **Dosya diyaloğu yoktur.** Dış bağımlılık ister; istenirse adı, sürümü ve ara katmanı önce söylenir (K8).
+- **Betik.** `--glb <dosya>` dosyayı açılışta sahne olarak açar; `--shot` ile karesini yazar (`docs/test-ve-dogrulama.md` "1.").
+- **Aynı ağ.** Panelin yoluyla, çekirdek iş parçacığında art arda açılan her sabit girdi ve yaprak örneği, parçalarının `World`'e doğrudan verilmesiyle aynı ağ özetini verir; yeni dünyada da aynıdır: önceki sahne sonrakini etkilemez (`tests/same_mesh.rs`).
+- **Grup** (K102). Oturum her düğümü grup olarak tutar (`session::NodeGroup`: ad, parça başına nesne kimliği ya da ret, çevrilen parça sayısı; `Session::group_of`); yeni dünya ve nesnelerin silinmesi grupları da siler. Gruplar adlarla birlikte panellere gider (`Update::groups`); Nesneler'in seçicisi ve listesi onları kullanır ("3.").
+
+## 3. Nesneler paneli (T0.7c)
+
+- **Ağsız sahnede** (T1.38) ekleme ön işlemle hazırlanır ve listelenir; Dolu, Zarf w ve çıkarma kapalıdır (`agsiz-sahne.md` "3.", "5.").
+
+- **Yeri.** Şehir'in ardında, Hareket'in önündedir. Komutları `AddGlb`, `RemoveObject`, `Solid`, `GapWidth`'tir; işi çekirdek iş parçacığı yapar (`worker.rs`), sözcükler `objects.rs`'tedir.
+- **Ekleme** ("glb örneği ekle", "glb ekle" ve yol alanı). Dosyanın düğümleri parçalarına ayrılır, parçalar var olan sahneye tek çağrıda eklenir (`add_objects`): dünyanın eşlemesi kalır, güncelleme kipinin yolu onları nesnelerin ve sahne noktalarının arasına yerleştirir, küpün dışına düşen nesne `cerceve-disi` ile reddedilir. Okunamayan dosya hiçbir şeyi değiştirmez.
+- **Çıkarma** ("Nesneyi çıkar"; `remove_object`). Nesnenin kimliği boş kalır; temsilini değiştirdiği komşular yeniden yerleşir. Çıkarılan nesne dolu değildir, kendi genişliği kalmaz.
+- **"Dolu" ve "Zarf w"** (`set_solid`, `set_gap_width`). Seçilen nesnenin işaretini ve kendi zarf genişliğini gösterir ve değiştirir; boş alan kipinkidir. Genişlik Enter'la ya da alandan çıkınca gider; virgül de nokta da okunur, sayı olmayanı çekirdek reddeder ve satır nedenini yazar. Gösterilen değer, çekirdek gönderilenleri bitirince onunkidir; alan odaktayken yazılan kalır.
+- **Sonuç satırı** tek satırdır: `dosya: d düğüm, k nesne eklendi[, r ret][; yönü çevrilen c] · yol · süre · yeniden yerleşen: … · ağ dışı: …`, `ad çıkarıldı · …`, `ad: dolu` ya da `ad: içi boş`, `ad: w = 0,03` ya da `ad: w kipinki`, son üçünde yarıklı nesneler ve süre. Ret ve okunamayan dosya kırmızıdır.
+- **Kayıt.** Ekleme ve çıkarmada önce değişikliğin kayıtları (ağ dışı nesneler, basamaktan inen bileşenler; adımınkilerle aynı sözcükler, `motion::placement_entries`), sonra retler (en çok 5'i, fazlası kurala göre sayılır), yönü çevrilen parçalar, okuyucu uyarıları ve yeniden yerleşen nesnelerin yüzey uyarıları, en son bildirim olarak sonuç satırı. Dolu ve genişlik yalnız bildirim yazar.
+- **Değişiklik** (ekleme, çıkarma) diziyi bitirir ve oynatmayı durdurur; öbür nesnelerin pozları kalır, yeni nesne dinlenme pozundadır. Dolu ve genişlik diziyi bitirmez.
+- **Seçici** (T1.34b; K102). "Grup" açılır listesi grupları sıralar: glb düğümü adı ve parça sayısıyla (`foliage-1 (96 parça)`), glb'den gelmeyen nesne kendi başına (`17: box-17`); ilk nesneleri sırasıyla, yalnız çıkarılmamış nesnesi olanlar. Birden çok parçalı grupta "Parça" oklu sayı alanıdır: grubun kabul edilmiş ve çıkarılmamış parçaları içinde sıra; yanında sayıları ve seçili parçanın adı. Hiçbir seçici parçaları tek tek sıralamaz. Altında "Dolu", "Zarf w" ve "Nesneyi çıkar" bir satırdadır.
+- **Seçimler** (`Panels::follow`). Yeni sahne (yeni dünya ya da açılan glb; `Status::scene_epoch`) Nesneler'in seçicisini ilk nesneye, Hareket'inkini ilk nesneye ya da şehrin ortadaki nesnesine, kaydırıcıları dinlenme pozuna getirir. Ekleme ve çıkarma seçimleri tutar; seçili nesne çıkarılırsa seçici ilk nesneye geçer.
+- **Liste** sabit yükseklikli alanda (10 satır) kayar ve paneli uzatmaz. Nesne başına rapor satırı (köşe, girdi köşe, üçgen, atılan, parça, kısıt kenarı; çevrildiyse sarı) ve altında yerleşme satırı (`PlacementStats`; E_UYARI aşılırsa sarı); ardından retler (kırmızı) ve açılan dosyanın okuyucu uyarıları (sarı). 30'dan çok nesneli sahnede bir toplam satırı ve son değişikliğin yerleştirdiği nesnelerin satırları (en çok 30). Liste değişiklikte yeniden kurulur ve kaydırıldığı yerde kalır; yeni sahnenin listesi baştan gösterilir. glb düğümünün grup satırı (T1.34b; `objects::group_text`: `ad: n parça, k kabul, r ret[; yönü çevrilen c][; çıkarılan m][; ağ dışı a]`) açılıp kapanan bir başlıktır, her sahnede açık başlar; parçalarının satırları altındadır. Başlık ilk nesnesinin yerinde durur, nesnesi kalmayan grubunki nesnelerden sonra. Seçili nesne bir glb grubundaysa çekirdek iş parçacığı onun satırlarını durumda verir (`Command::Focus`, `Status::focus`): grubunun altında, listede yoksa görünür. Dizi yüklenince liste nesnelerin adlarıdır.
+- **Betik.** `--glb` `--city` ile verilince dosyanın nesneleri şehre eklenir; kare ölçümünde (`--measure-frame`) "add a glb" evresi ekler ("4.").
+- **Aynı ağ.** Yarık kipinde açma, ekleme, dolu, genişlik ve çıkarma zinciri, her adımda aynı çağrıların `World`'e doğrudan verilmesiyle aynı ağ özetini verir (`tests/same_mesh.rs`).
+- **Ayrıntılar.** Seçili örnek yeniden seçilince de eklenir. Her yeni sahne (dizi de) satırı `Değişiklik yok.` yapar. Çıkarma, dolu ve genişliğin reddi panelin satırına ve kayda düşer. Şehrin retleri kayıtta `ad: reddedildi: …` biçimindedir.
+
+## 4. Ölçüm (T0.7c)
+
+Kare ölçümü (`--measure-frame 1600 --glb <dosya>`; `docs/test-ve-dogrulama.md` "1."): ayrık 1.600 kutuluk şehir (19.200 üçgen), görüşlerden sonra "add a glb" evresinde dosyanın nesneleri eklenir; dikey eşleme kapalı, pencere 1.280 × 800, RTX 3060, Vulkan. Ölçüldü (2026-11-14).
+
+| Eklenen | Üçgen (sahne) | Ekleme | Çizim verisi | Kare: ortanca, %99, en uzun |
+|---|---|---|---|---|
+| ball-through-wall (2 nesne) | 332 (19.532) | 9,4 ms | 11,8 ms | 0,82 / 1,67 / 1,67 ms |
+| near-pair-0.005 (2 nesne) | 640 (19.840) | 10,1 ms | 12,6 ms | 0,86 / 1,39 / 1,39 ms |
+
+- Çizim çekirdeği beklemez: çekirdek eklerken ve çizim verisini doldururken en uzun kare 1,7 ms'nin altındadır.
+- Eklenen nesneler şehrin kutularına değmez (yalnız kendileri yeniden yerleşir): yerel yol yalnız onları yerleştirir. Süreyi çizim verisinin yeniden doldurulması belirler (`kabuk.md` "6." "Değişenle orantılı değildir").
