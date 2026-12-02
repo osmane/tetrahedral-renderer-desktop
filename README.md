@@ -89,7 +89,7 @@ Example: the viewer's opening city (200 boxes on a floor slab, 201 objects, 2,41
 tetrahedra and is placed in about 55 ms on the development machine. A city can also be split into *cells*: parallel
 worlds along its horizontal axes that step on several cores.
 
-![The tet mesh of a city of 16 boxes: tetrahedra fill the space between the boxes and out to the corners of the cube; a clip plane removes half of the edges](.github/readme/tet-mesh.png)
+![The whole tet mesh of a city of 16 boxes: tetrahedra fill the space between the boxes and out to the eight corners of the cube](.github/readme/tet-mesh.png)
 
 ## 3. Visibility by walking the mesh
 
@@ -296,7 +296,7 @@ PNG files in [`.github/readme/`](.github/readme/).
 
 - `city-tet-camera.png`: `--city 200 --layout apart-floor --gap e0.1 --show surfaces,view --eye 7 --distance 0.62`
 - `through-tet-camera.png`: `--city 200 --layout apart-floor --gap e0.1 --show view --eye 7 --through --hide-panels`
-- `tet-mesh.png`: `--city 16 --layout apart-floor --show edges,surfaces --clip z:0 --hide-panels --distance 0.8`
+- `tet-mesh.png`: `--city 16 --layout apart-floor --show edges,surfaces --hide-panels --distance 1`
 - `envelope.png`: two frames, `--city 1 --layout sunk --gap off --show surfaces,curves --hide-panels --distance 0.3`
   and the same with `--gap e0.1 --show surfaces`. Each was cropped to the box's base (x 150–1090, y 330–770),
   and the two were placed side by side with a caption.
