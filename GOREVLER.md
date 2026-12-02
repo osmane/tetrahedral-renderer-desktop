@@ -43,7 +43,6 @@ Görev dosyası yazılmamış işlerdir; her faz, öncekinin sonucuna göre yaz�
 
 | Konu | Açılma koşulu |
 |---|---|
-| GitHub'a ilk gönderim: `git push -u origin main` (K140) | Kullanıcı GitHub'daki depoyu silip aynı adla boş olarak yeniden açınca |
 | Başka işletim sistemi | Kullanıcı açınca (K3) |
 | T3.4k FP16 dönüşümü ve kalite değerlendirmesi (`docs/gorevler/T3.4k.md`; K94); T3.4k1 `yuz-o2`'de yapıldı (`docs/mimari/fp16.md`) | Yeni model (T3.4r) olgunlaşınca, kullanıcı açınca (K118) |
 
